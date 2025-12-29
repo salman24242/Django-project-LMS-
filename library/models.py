@@ -16,7 +16,7 @@ class Book(models.Model):
 class Member(models.Model):
     name = models.CharField(max_length=100)
     email = models.EmailField(unique=True)
-    membership_date = models.DateField(default=timezone.now)
+    membership_date = models.DateField(default=timezone.localdate)
 
     def __str__(self):
         return self.name

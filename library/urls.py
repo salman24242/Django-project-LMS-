@@ -1,16 +1,23 @@
 from django.urls import path
-from . import views
+from .views import (
+    BookListCreateView,
+    BookDetailView,
+    MemberListCreateView,
+    MemberDetailView,
+    BorrowListCreateView,
+    ReturnBookView,
+)
 
 urlpatterns = [
-    # Book APIs
-    path('api/books/', views.book_list_create),
-    path('api/books/<int:book_id>/', views.book_detail),
+    # Books
+    path('api/books/', BookListCreateView.as_view(), name='book-list-create'),
+    path('api/books/<int:book_id>/', BookDetailView.as_view(), name='book-detail'),
 
-    # Member APIs
-    path('api/members/', views.member_list_create),
-    path('api/members/<int:member_id>/', views.member_detail),
+    # Members
+    path('api/members/', MemberListCreateView.as_view(), name='member-list-create'),
+    path('api/members/<int:member_id>/', MemberDetailView.as_view(), name='member-detail'),
 
-    # Borrow APIs
-    path('api/borrows/', views.borrow_list_create),
-    path('api/borrows/return/<int:borrow_id>/', views.return_book),
+    # Borrows
+    path('api/borrows/', BorrowListCreateView.as_view(), name='borrow-list-create'),
+    path('api/borrows/<int:borrow_id>/return/', ReturnBookView.as_view(), name='return-book'),
 ]
